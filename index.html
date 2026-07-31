@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Happy Friendship Day, Teja! 💌</title>
+
+  <!-- SEO & Social Meta Tags -->
+  <meta name="description" content="A special Friendship Day surprise page crafted with love for my best friend, Teja.">
+  <meta property="og:title" content="Happy Friendship Day, Teja! 💌">
+  <meta property="og:description" content="A special Friendship Day surprise created just for you!">
+  <meta property="og:type" content="website">
+
+  <!-- Google Fonts: Poppins (Body), Pacifico & Dancing Script (Headings/Accents) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Pacifico&family=Poppins:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <!-- Floating Background Particle Canvas -->
+  <canvas id="particleCanvas"></canvas>
+
+  <!-- Main Container -->
+  <main class="site-container">
+
+    <!-- ==========================================
+         SECTION 1: Opening Envelope & Greeting Card
+         ========================================== -->
+    <section id="section-envelope" class="section section-envelope active-view">
+      <div class="envelope-wrapper" id="envelopeWrapper">
+        <div class="envelope" id="envelope" role="button" tabindex="0" aria-label="Click to open envelope for Teja">
+          <!-- Envelope Back Lid & Shadow -->
+          <div class="envelope-back"></div>
+
+          <!-- Letter Card Inside -->
+          <div class="letter-card" id="letterCard">
+            <div class="letter-stamp">🌸</div>
+            <h2 class="letter-heading">Dearest Teja 💕</h2>
+            <p class="letter-body">
+              Happy Friendship Day, Teja! Today isn't enough to thank you for everything you mean to me,
+              but let me try anyway... 💕
+            </p>
+            <button id="proceedBtn" class="btn btn-primary proceed-btn">
+              Explore Our Memories ✨
+            </button>
+          </div>
+
+          <!-- Envelope Front Flaps -->
+          <div class="envelope-flap top-flap" id="topFlap"></div>
+          <div class="envelope-flap left-flap"></div>
+          <div class="envelope-flap right-flap"></div>
+          <div class="envelope-flap bottom-flap"></div>
+
+          <!-- Envelope Front Label / Seal -->
+          <div class="envelope-seal" id="envelopeSeal">
+            <div class="heart-badge">💌</div>
+            <span class="seal-text">For Teja 💌</span>
+            <span class="click-hint">Click to Open</span>
+          </div>
+        </div>
+      </div>
+      <p class="envelope-instruction">Tap the envelope to unlock your surprise!</p>
+    </section>
+
+    <!-- Content Sections Wrapper (Revealed after envelope opens) -->
+    <div class="content-flow hidden" id="contentFlow">
+
+      <!-- Navigation / Header Bar -->
+      <nav class="top-nav">
+        <div class="nav-brand">Teja & Dinesh 🌸</div>
+        <div class="nav-links">
+          <a href="#memories">Memories</a>
+          <a href="#meter">Meter</a>
+          <a href="#special-card">Special Card</a>
+          <a href="#heartfelt">For You</a>
+        </div>
+      </nav>
+
+      <!-- Intro Banner -->
+      <header class="hero-header">
+        <span class="tagline">Celebrating an Unbreakable Bond</span>
+        <h1 class="hero-title">Happy Friendship Day, Teja! ✨</h1>
+        <p class="hero-subtitle">Scroll down to take a journey through our favorite moments, pictures, and special
+          memories.</p>
+      </header>
+
+      <!-- ==========================================
+           SECTION 2: Three Special Days We Never Forget
+           ========================================== -->
+      <section id="memories" class="section section-memories">
+        <div class="section-header">
+          <span class="section-badge">Cherished Moments</span>
+          <h2 class="section-title">Three Days I'll Never Forget With You</h2>
+          <p class="section-subtitle">Tap or hover over each card to reveal the memory inside 💖</p>
+        </div>
+
+        <div class="cards-grid">
+
+          <!-- Card 1 -->
+          <div class="memory-card" tabindex="0">
+            <div class="card-inner">
+              <div class="card-front">
+                <div class="card-badge">Day 1</div>
+                <div class="card-icon">🤝</div>
+                <span class="card-date">November 4th, 2024</span>
+                <h3 class="card-title">The Day We Met</h3>
+                <span class="flip-hint">Tap to flip 🔄</span>
+              </div>
+              <div class="card-back">
+                <h4 class="card-back-title">How It All Started 🌟</h4>
+                <p class="card-back-text">
+                  Aaroju naaku inka gurthundhi... ❤️<br><br>
+                  C Lab lo nen ala oka oka place ki tiruguthu unna. 🚶‍♂️💻<br>
+                  Appudu okadu, <strong>"Aa ammai pilustundhi"</strong> annadu. 👀<br>
+                  Tirigi chusthe nuvve... 😊 Vachi naa pakkana kurchunnav. 🪑✨<br><br>
+                  Naaku appatlo ammailatho matladali ante chala bayam. 😅🙈<br>
+                  Nuvvu edho <strong>"Error"</strong> ani annav. 💻😂<br>
+                  Tarvatha <strong>"Ee college?"</strong> ani adigev... 🤔<br>
+                  <strong>"Ivanni neeku vachha?"</strong> ani kuda adigev. 📚🙂<br><br>
+                  Nen emo chinnaga matladanu. 😶<br>
+                  Malli attitude anukuntaremo ani <strong>"NSS record rasera?"</strong> ani adiga. 📖😅<br><br>
+                  Aa chinna conversation taruvatha nundi... 🌸<br>
+                  <strong>"Naaku oka manchi best friend dorikindhi."</strong> 💖🤝<br>
+                  Ani first time feel ayina roju adhi. 🥹✨
+                </p>
+                <span class="card-heart">💖</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 2 -->
+          <div class="memory-card" tabindex="0">
+            <div class="card-inner">
+              <div class="card-front">
+                <div class="card-badge">Day 2</div>
+                <div class="card-icon">🛡️</div>
+                <span class="card-date">May 2, 2026</span>
+                <h3 class="card-title">The Day You Stood By Me</h3>
+                <span class="flip-hint">Tap to flip 🔄</span>
+              </div>
+              <div class="card-back">
+                <h4 class="card-back-title">Always In My Corner 🤍</h4>
+                <p class="card-back-text">
+                  Eeroju kuda naaku baaga gurthundhi... ❤️<br><br>
+                  Manaki <strong>SS Lab internal</strong>. 💻📊<br>
+                  Nenu nee pakkane kurchunna. 😊🤍<br><br>
+                  Na code lo edho chinna mistake undi... andhuke graphs ravatle. 😕📉<br>
+                  Appudu nuvvu sir oka pakka vere vallani tiduthunna kuda pattinchukokunda... 😅<br>
+                  Na system daggaraki ochi, mistake correct chesi, na graphs gisi bayataki vellevu. 🖥️✨📈<br><br>
+                  Basic ga nenu nee nunchi eppudu yedhi expect cheyanu. 🙂<br>
+                  Kani aa roju... nuvvu na expectations ni complete ga cross chesav. 🥹💖<br><br>
+                  Adi chinna help ayina... naaku maatram chala pedda memory. 🤍<br>
+                  Anduke aa roju na life lo one of the most special days ga eppatiki gurthundipothundhi. 🌸✨🤝
+                </p>
+                <span class="card-heart">✨</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 3 -->
+          <div class="memory-card" tabindex="0">
+            <div class="card-inner">
+              <div class="card-front">
+                <div class="card-badge">Day 3</div>
+                <div class="card-icon">🌟</div>
+                <span class="card-date">no specific day</span>
+                <h3 class="card-title">Our Favorite Memory</h3>
+                <span class="flip-hint">Tap to flip 🔄</span>
+              </div>
+              <div class="card-back">
+                <h4 class="card-back-title">Pure Unfiltered Joy 🎉</h4>
+                <p class="card-back-text">
+                  Veetiki dates tho sambandham le. 📅❌<br>
+                  Chaala memories untayi... ♾️🤍<br>
+                  Kani konni moments cheppukovadaniki baaguntayi... 🥹💬<br>
+                  Konni marchipovadaniki baaguntayi... 🌙🍂<br><br>
+                  Unfortunately... nenu yedhi easy ga marchiponu. 🙂💭❤️<br><br>
+                  <strong>People say photos capture memories...</strong> 📸✨<br>
+                  <strong>But these pictures don't just hold memories—they are the memories.</strong> ❤️🫶<br>
+                  <strong>Digudham twaralo... meeru agnyapisthe.</strong> 😉🙇‍♂️🤍
+                </p>
+                <span class="card-heart">🌸</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- ==========================================
+           SECTION 3: Best Friend Meter
+           ========================================== -->
+      <section id="meter" class="section section-meter">
+        <div class="meter-card-wrapper">
+          <div class="section-header">
+            <span class="section-badge">Interactive Test</span>
+            <h2 class="section-title">Check the Best Friend Meter 💖</h2>
+            <p class="section-subtitle">Enter a name to test your official bestie score!</p>
+          </div>
+
+          <div class="meter-input-box">
+            <input type="text" id="friendNameInput" placeholder="Enter a name (e.g. Dinesh)..." autocomplete="off">
+            <button id="checkMeterBtn" class="btn btn-primary">Check Score ✨</button>
+          </div>
+
+          <!-- Circular Progress Meter Container -->
+          <div class="meter-display" id="meterDisplay">
+            <div class="circle-chart">
+              <svg viewBox="0 0 160 160" class="circle-svg">
+                <!-- Background track -->
+                <circle cx="80" cy="80" r="70" class="circle-bg"></circle>
+                <!-- Animated Progress fill arc -->
+                <circle cx="80" cy="80" r="70" class="circle-progress" id="circleProgress"
+                  style="stroke-dashoffset: 440;"></circle>
+              </svg>
+              <div class="circle-content">
+                <span class="percent-number" id="meterPercent">0%</span>
+                <span class="percent-label">Friendship Score</span>
+              </div>
+            </div>
+
+            <!-- Result Message Badge -->
+            <div class="meter-result hidden" id="meterResult">
+              <div class="badge-tag" id="meterBadge">Legendary Friend</div>
+              <p class="result-text" id="meterMessage">Calculating level...</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==========================================
+           NEW SECTION: SPECIAL GREETING CARD & PHOTO SHOWCASE
+           ========================================== -->
+      <section id="special-card" class="section section-special-card">
+        <div class="greeting-card-wrapper">
+          <div class="card-top-decoration">
+            <span class="ribbon-badge">💌 Special Greeting Card 🌸</span>
+          </div>
+
+          <h2 class="greeting-card-title">To My Dearest Best Friend, Teja ✨</h2>
+          <p class="greeting-card-subtitle">A collection of moments & words straight from the heart</p>
+
+          <!-- Prettified Photo Gallery Showcase with Perfect Aspect Ratio -->
+          <div class="photo-gallery">
+
+            <div class="polaroid-frame">
+              <div class="pin-decoration">📌</div>
+              <div class="photo-wrapper">
+                <img src="images/teja1.jpg" alt="Teja under colorful umbrellas" class="gallery-photo" loading="lazy">
+              </div>
+              <p class="photo-caption">Colors of Joy ⛱️</p>
+            </div>
+
+            <div class="polaroid-frame">
+              <div class="pin-decoration">📌</div>
+              <div class="photo-wrapper">
+                <img src="images/teja2.jpg" alt="Teja holding yellow umbrella in pink traditional dress"
+                  class="gallery-photo" loading="lazy">
+              </div>
+              <p class="photo-caption">Sunshine & Smiles ☀️</p>
+            </div>
+
+          </div>
+
+          <!-- Deep Heartfelt Letter inside the Special Greeting Card -->
+          <div class="greeting-letter-box">
+            <div class="letter-quote-icon">🌸</div>
+            <p class="greeting-letter-paragraph">
+              Finally... the wait is over! 🥳✨
+
+              Adigev kadha... **"Na gurinchi cheppu... cheppu..."** ani. 😄👉👈
+              Cheppalante... nenu aa vishayam marchipoyaa. 🤦‍♂️😂
+              Malli nuvve gurthu chesev. 😅💭
+
+              Sarle... ippudu vinu. 👀🎧🤍
+
+              Idantha prepare cheyadaniki naaku **4 hours** pattindhi. ⏳💻☕😮‍💨
+              Kabatti... konchem effort ni gurthinchuuu. 🥹🙏💖
+
+              Hope ee memories chusthu nuvvu kuda navvuthav ani anukuntunna. 😊📸❤️
+
+            </p>
+            <p class="greeting-letter-paragraph">
+              Nuvvu naaku kevalam oka friend maathrame kaadhu... ❤️
+              **Nuvvu na life lo oka manchi support system.** 🤍✨
+
+              Every laugh we shared 😄, every silly joke 🤭, every time you helped me 🤝... ivanni naaku chaala special
+              memories. 💖
+
+              Neetho maatladatam naaku chaala istam. 😊💬
+              Ayna kuda pattinchukovu ga... 😂💔 Sare, adhi vadileyy. 😌
+
+              Nee friends neetho entha genuine ga untaro naaku telidhu... kani **nen matram untanu.** 🤞❤️
+              Ee vishayam aina first neeke cheptha. 🫂
+
+              Naaku evvaru leru ani anipinchina time lo nuv parichayam ayyev. 🌸
+              Actually, nen abbailatho kuda ekkuva maatladevadni kaadhu... antha introvert. 🙈
+              Neetho inthala maatladatha ani assalu anukoledhu. 🥹🤍
+
+              Inka nee gurinchi cheppalante... **manchi psycho vi.** 😂🤪
+              Konnisarlu chaala manchiga maatladathav. 🥹💙
+              Inkonnisarlu assalu nachadhu. 😒
+
+              Especially recent times lo... nuv prathisari nee side matrame alochinchi maatladthunnav ani anipinchindhi.
+              💭
+              Na valla kuda nuv yedchev. 😔💔 **I'm really sorry.** 🤍🙏
+              Kani... nen kuda 2–3 times nee valla yedchanu. 🥺💧
+              Enthaina... oka aadapillani yedipinchadam correct kaadhu. 😤😂
+              Sarle... sorry. 🤝❤️
+
+              Nen maatisthunna... **future lo ninnu okari chethilo pettentha varaku... nen nee vente untanu, oka
+              security guard laaga.** 🛡️😄
+
+              Hope nuv anukunnatte manchiga settle avvali ani manaspoorthiga korukuntunna. 🌟🎓💼
+              Konchem concentrate cheyyi ika nunchi. 📚💪
+
+              Inka oka chinna maata... ✨
+              Being available too much makes you disrespect....not yet all
+              **Value grows when you also value your own time and space.** 🌿🤍
+
+              Health baaga chusko. 🩺❤️
+              Sarigga thinu. 🍛🥗
+              Rest kuda teesuko. 😴✨
+
+              Edhaina jarigithe cheppu... 📞🤝
+              Anthe kani... **"Naaku cheppaledu kabatti neeku concern ledhu"** ani anaku. 😅
+              Nen emaina Yeshu Prabhuva na? 😭😂 Neekem ayindho automatic ga telusukodaniki.
+
+              So... **don't do that again.** 🤍🙏
+
+              Sarle... nen kuda inkeppudu past gurthucheyanu. 🌼
+              Ika nunchi manchiga undham. 😊✨
+
+              Take care... and be happy always. 🤍🌸
+
+              **Bye... 👋😊**
+
+            </p>
+            <p class="greeting-letter-paragraph highlight-text">
+              "Photos capture memories, but our friendship creates them." 📸💖
+            </p>
+            <div class="greeting-card-footer">
+              <span class="card-footer-wish">Happy Friendship Day 2026! 🎉</span>
+              <span class="card-footer-from">With endless respect & affection, <br><strong>Dinesh 🤝✨</strong></span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==========================================
+           SECTION 4: The Big Heartfelt Message
+           ========================================== -->
+      <section id="heartfelt" class="section section-heartfelt">
+        <div class="heartfelt-container">
+          <div class="quote-decoration top-quote">“</div>
+
+          <h2 class="climax-message" id="climaxText">
+            Teja, you're the Bestie I never had and the best friend I'll always be grateful for.
+            Thank you for every laugh, every late-night talk, and every time you had my back.
+            Happy Friendship Day! 🌸
+          </h2>
+
+          <div class="quote-decoration bottom-quote">”</div>
+          <div class="signature-line">
+            <span>Always your best friend,</span>
+            <strong class="signature-name">Dinesh 💖</strong>
+          </div>
+        </div>
+      </section>
+
+      <!-- Footer -->
+      <footer class="site-footer">
+        <p>Made with 💖 by Dinesh, for Teja</p>
+        <p class="sub-footer">Happy Friendship Day 2026 • Forever & Always</p>
+      </footer>
+
+    </div>
+  </main>
+
+  <!-- Script -->
+  <script src="script.js"></script>
+</body>
+
+</html>

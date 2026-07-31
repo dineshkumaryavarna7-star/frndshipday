@@ -1,0 +1,1062 @@
+/* ==========================================
+   HAPPY FRIENDSHIP DAY FOR TEJA - STYLESHEET
+   Design System: Pastel Blush, Cream & Lavender
+   ========================================== */
+
+:root {
+  /* Color Palette */
+  --bg-gradient: linear-gradient(135deg, #fff0f3 0%, #fff7f9 40%, #f3e8ff 100%);
+  --blush-primary: #ff85a1;
+  --blush-dark: #e05780;
+  --blush-soft: #ffe3e8;
+  --lavender-light: #f3e8ff;
+  --lavender-accent: #b5838d;
+  --cream-bg: #fffdfa;
+  --text-dark: #4a3e4d;
+  --text-muted: #7d6b7d;
+  --gold-accent: #f7b267;
+  --rose-gold: #d47a97;
+  --card-bg: rgba(255, 255, 255, 0.92);
+  --glass-border: rgba(255, 255, 255, 0.7);
+  --shadow-soft: 0 12px 35px rgba(224, 87, 128, 0.12);
+  --shadow-hover: 0 20px 45px rgba(224, 87, 128, 0.22);
+  
+  /* Typography */
+  --font-body: 'Poppins', sans-serif;
+  --font-heading: 'Pacifico', cursive;
+  --font-accent: 'Dancing Script', cursive;
+}
+
+/* Reset & Base Styles */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+body {
+  font-family: var(--font-body);
+  background: var(--bg-gradient);
+  color: var(--text-dark);
+  min-height: 100vh;
+  overflow-x: hidden;
+  position: relative;
+  line-height: 1.6;
+}
+
+/* Background Particle Canvas */
+#particleCanvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* Layout Container */
+.site-container {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+/* Buttons */
+.btn {
+  font-family: var(--font-body);
+  font-weight: 600;
+  border: none;
+  border-radius: 50px;
+  padding: 14px 32px;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  text-decoration: none;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--blush-primary) 0%, var(--blush-dark) 100%);
+  color: #fff;
+  box-shadow: 0 8px 20px rgba(255, 133, 161, 0.35);
+}
+
+.btn-primary:hover {
+  transform: translateY(-3px) scale(1.02);
+  box-shadow: 0 12px 25px rgba(255, 133, 161, 0.45);
+}
+
+.btn-primary:active {
+  transform: translateY(-1px);
+}
+
+/* ==========================================
+   SECTION 1: ENVELOPE / GREETING CARD
+   ========================================== */
+.section-envelope {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 20px;
+  text-align: center;
+}
+
+.envelope-wrapper {
+  perspective: 1000px;
+  margin-bottom: 25px;
+  width: 100%;
+  max-width: 360px;
+}
+
+.envelope {
+  position: relative;
+  width: 320px;
+  height: 220px;
+  margin: 0 auto;
+  background: #f9dcc4;
+  border-radius: 12px;
+  cursor: pointer;
+  box-shadow: 0 20px 40px rgba(224, 87, 128, 0.25);
+  transition: transform 0.4s ease;
+}
+
+.envelope:hover {
+  transform: translateY(-6px);
+}
+
+.envelope-back {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: #f4c2c2;
+  border-radius: 12px;
+}
+
+/* Letter inside envelope */
+.letter-card {
+  position: absolute;
+  top: 10px;
+  left: 15px;
+  width: 290px;
+  height: 200px;
+  background: #ffffff;
+  border-radius: 10px;
+  padding: 22px 18px;
+  text-align: center;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+  transition: all 0.7s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  border: 1px stroke #ffecf0;
+  opacity: 0;
+}
+
+.letter-stamp {
+  font-size: 1.8rem;
+  margin-bottom: 5px;
+}
+
+.letter-heading {
+  font-family: var(--font-heading);
+  color: var(--blush-dark);
+  font-size: 1.6rem;
+  margin-bottom: 8px;
+  line-height: 1.2;
+}
+
+.letter-body {
+  font-size: 0.92rem;
+  color: var(--text-dark);
+  margin-bottom: 15px;
+  line-height: 1.4;
+}
+
+.proceed-btn {
+  font-size: 0.85rem;
+  padding: 10px 20px;
+}
+
+/* Envelope Flaps */
+.envelope-flap {
+  position: absolute;
+  width: 0;
+  height: 0;
+  border-style: solid;
+}
+
+.top-flap {
+  top: 0;
+  left: 0;
+  border-width: 120px 160px 0 160px;
+  border-color: #f7aef8 transparent transparent transparent;
+  transform-origin: top center;
+  transition: transform 0.6s ease, z-index 0.6s ease;
+  z-index: 4;
+}
+
+.bottom-flap {
+  bottom: 0;
+  left: 0;
+  border-width: 0 160px 120px 160px;
+  border-color: transparent transparent #f9bec7 transparent;
+  z-index: 3;
+}
+
+.left-flap {
+  top: 0;
+  left: 0;
+  border-width: 110px 0 110px 160px;
+  border-color: transparent transparent transparent #f4acb7;
+  z-index: 3;
+}
+
+.right-flap {
+  top: 0;
+  right: 0;
+  border-width: 110px 160px 110px 0;
+  border-color: transparent #f4acb7 transparent transparent;
+  z-index: 3;
+}
+
+/* Envelope Seal Button */
+.envelope-seal {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -30%);
+  z-index: 5;
+  background: #ffffff;
+  padding: 12px 20px;
+  border-radius: 30px;
+  box-shadow: 0 8px 25px rgba(224, 87, 128, 0.3);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  transition: all 0.4s ease;
+  border: 2px solid #ffcad4;
+}
+
+.heart-badge {
+  font-size: 1.5rem;
+  animation: pulseHeart 1.5s infinite alternate;
+}
+
+@keyframes pulseHeart {
+  0% { transform: scale(1); }
+  100% { transform: scale(1.18); }
+}
+
+.seal-text {
+  font-family: var(--font-heading);
+  color: var(--blush-dark);
+  font-size: 1.1rem;
+}
+
+.click-hint {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  font-weight: 600;
+}
+
+/* OPEN ENVELOPE STATE ANIMATIONS */
+.envelope.open .top-flap {
+  transform: rotateX(180deg);
+  z-index: 1;
+}
+
+.envelope.open .envelope-seal {
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, -30%) scale(0.5);
+}
+
+.envelope.open .letter-card {
+  opacity: 1;
+  transform: translateY(-130px);
+  height: 260px;
+  z-index: 6;
+}
+
+.envelope-instruction {
+  font-size: 0.95rem;
+  color: var(--text-muted);
+  font-weight: 500;
+  animation: fadeInOut 2s infinite alternate;
+}
+
+@keyframes fadeInOut {
+  0% { opacity: 0.6; }
+  100% { opacity: 1; }
+}
+
+/* ==========================================
+   MAIN CONTENT FLOW & NAVIGATION
+   ========================================== */
+.top-nav {
+  position: sticky;
+  top: 15px;
+  z-index: 90;
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--glass-border);
+  border-radius: 40px;
+  padding: 12px 25px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 40px;
+  box-shadow: var(--shadow-soft);
+}
+
+.nav-brand {
+  font-family: var(--font-heading);
+  font-size: 1.3rem;
+  color: var(--blush-dark);
+}
+
+.nav-links {
+  display: flex;
+  gap: 20px;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: var(--text-dark);
+  font-weight: 500;
+  font-size: 0.9rem;
+  transition: color 0.3s ease;
+}
+
+.nav-links a:hover {
+  color: var(--blush-dark);
+}
+
+/* Hero Header */
+.hero-header {
+  text-align: center;
+  margin: 20px 0 60px 0;
+  padding: 0 15px;
+}
+
+.tagline {
+  display: inline-block;
+  background: #ffe3e8;
+  color: var(--blush-dark);
+  font-size: 0.85rem;
+  font-weight: 600;
+  padding: 6px 16px;
+  border-radius: 20px;
+  margin-bottom: 12px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.hero-title {
+  font-family: var(--font-heading);
+  font-size: 3rem;
+  color: var(--blush-dark);
+  margin-bottom: 10px;
+  text-shadow: 2px 2px 4px rgba(255, 255, 255, 0.8);
+}
+
+.hero-subtitle {
+  font-size: 1.1rem;
+  color: var(--text-muted);
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+/* Section Global Formatting */
+.section {
+  padding: 70px 0;
+  clear: both;
+}
+
+.section-header {
+  text-align: center;
+  margin-bottom: 45px;
+}
+
+.section-badge {
+  color: var(--rose-gold);
+  font-weight: 600;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  display: block;
+  margin-bottom: 6px;
+}
+
+.section-title {
+  font-family: var(--font-heading);
+  font-size: 2.3rem;
+  color: var(--text-dark);
+  margin-bottom: 8px;
+}
+
+.section-subtitle {
+  color: var(--text-muted);
+  font-size: 1rem;
+}
+
+/* ==========================================
+   SECTION 2: MEMORY FLIP CARDS
+   ========================================== */
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 32px;
+  padding: 10px;
+}
+
+.memory-card {
+  perspective: 1000px;
+  min-height: 480px;
+  cursor: pointer;
+}
+
+.card-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  text-align: center;
+  transition: transform 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  transform-style: preserve-3d;
+}
+
+.memory-card:hover .card-inner,
+.memory-card.flipped .card-inner {
+  transform: rotateY(180deg);
+}
+
+.card-front, .card-back {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+  border-radius: 24px;
+  padding: 26px 22px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: var(--card-bg);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--shadow-soft);
+}
+
+.card-front {
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.95), rgba(255, 237, 241, 0.9));
+}
+
+.card-badge {
+  position: absolute;
+  top: 18px;
+  left: 20px;
+  background: #ffedf1;
+  color: var(--blush-dark);
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 4px 12px;
+  border-radius: 12px;
+}
+
+.card-icon {
+  font-size: 3rem;
+  margin-bottom: 12px;
+}
+
+.card-date {
+  font-size: 0.85rem;
+  color: var(--rose-gold);
+  font-weight: 600;
+  margin-bottom: 6px;
+  text-transform: uppercase;
+}
+
+.card-title {
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 1.35rem;
+  color: var(--text-dark);
+  margin-bottom: 15px;
+}
+
+.flip-hint {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  margin-top: auto;
+  font-weight: 500;
+}
+
+/* Card Back */
+.card-back {
+  background: linear-gradient(145deg, #fff0f3, #f3e8ff);
+  transform: rotateY(180deg);
+  justify-content: space-between;
+  overflow-y: auto;
+  text-align: left;
+}
+
+.card-back-title {
+  font-family: var(--font-heading);
+  font-size: 1.25rem;
+  color: var(--blush-dark);
+  margin-top: 5px;
+  margin-bottom: 10px;
+  text-align: center;
+  width: 100%;
+}
+
+.card-back-text {
+  font-size: 0.9rem;
+  color: var(--text-dark);
+  line-height: 1.6;
+  width: 100%;
+}
+
+.card-heart {
+  font-size: 1.4rem;
+  margin-top: 10px;
+  text-align: center;
+  width: 100%;
+}
+
+/* ==========================================
+   SECTION 3: BEST FRIEND METER (Separated Below Cards)
+   ========================================== */
+.section-meter {
+  margin-top: 40px;
+  clear: both;
+}
+
+.meter-card-wrapper {
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(16px);
+  border: 1px solid var(--glass-border);
+  border-radius: 30px;
+  padding: 50px 30px;
+  box-shadow: var(--shadow-soft);
+  max-width: 680px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.meter-input-box {
+  display: flex;
+  gap: 12px;
+  max-width: 480px;
+  margin: 0 auto 35px auto;
+  flex-wrap: wrap;
+}
+
+.meter-input-box input {
+  flex: 1;
+  min-width: 220px;
+  padding: 14px 22px;
+  border-radius: 50px;
+  border: 2px solid #ffd1dc;
+  font-family: var(--font-body);
+  font-size: 1rem;
+  outline: none;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+  background: #fff;
+}
+
+.meter-input-box input:focus {
+  border-color: var(--blush-primary);
+  box-shadow: 0 0 0 4px rgba(255, 133, 161, 0.15);
+}
+
+/* Circle Progress Bar */
+.meter-display {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 25px;
+}
+
+.circle-chart {
+  position: relative;
+  width: 180px;
+  height: 180px;
+}
+
+.circle-svg {
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+}
+
+.circle-bg {
+  fill: none;
+  stroke: #f7e1e6;
+  stroke-width: 12;
+}
+
+.circle-progress {
+  fill: none;
+  stroke: var(--blush-primary);
+  stroke-width: 12;
+  stroke-linecap: round;
+  stroke-dasharray: 440;
+  stroke-dashoffset: 440;
+  transition: stroke-dashoffset 1.8s cubic-bezier(0.1, 0.8, 0.3, 1);
+}
+
+.circle-content {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.percent-number {
+  font-size: 2.3rem;
+  font-weight: 700;
+  color: var(--blush-dark);
+  line-height: 1;
+}
+
+.percent-label {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-top: 4px;
+}
+
+.meter-result {
+  animation: popIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+@keyframes popIn {
+  0% { transform: scale(0.8); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+.badge-tag {
+  display: inline-block;
+  background: linear-gradient(135deg, #ffe5ec, #f3e8ff);
+  color: var(--blush-dark);
+  font-weight: 700;
+  padding: 8px 20px;
+  border-radius: 20px;
+  font-size: 0.95rem;
+  margin-bottom: 8px;
+  border: 1px solid var(--blush-soft);
+}
+
+.result-text {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--text-dark);
+}
+
+/* ==========================================
+   NEW SECTION: SPECIAL GREETING CARD & PHOTO SHOWCASE
+   ========================================== */
+.section-special-card {
+  margin-top: 50px;
+  clear: both;
+}
+
+.greeting-card-wrapper {
+  background: linear-gradient(135deg, #ffffff 0%, #fff0f3 50%, #f7edff 100%);
+  backdrop-filter: blur(16px);
+  border: 2px solid #ffcad4;
+  border-radius: 36px;
+  padding: 50px 35px;
+  box-shadow: 0 20px 50px rgba(224, 87, 128, 0.18);
+  max-width: 900px;
+  margin: 0 auto;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.card-top-decoration {
+  margin-bottom: 15px;
+}
+
+.ribbon-badge {
+  background: linear-gradient(135deg, var(--blush-primary), var(--blush-dark));
+  color: #ffffff;
+  font-size: 0.85rem;
+  font-weight: 700;
+  padding: 6px 20px;
+  border-radius: 20px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  box-shadow: 0 4px 15px rgba(224, 87, 128, 0.3);
+}
+
+.greeting-card-title {
+  font-family: var(--font-heading);
+  font-size: 2.5rem;
+  color: var(--blush-dark);
+  margin-bottom: 6px;
+}
+
+.greeting-card-subtitle {
+  font-size: 1rem;
+  color: var(--text-muted);
+  margin-bottom: 40px;
+}
+
+/* PRETTIFIED PHOTO SHOWCASE WITH PERFECT ASPECT RATIO */
+.photo-gallery {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 35px;
+  flex-wrap: wrap;
+  margin-bottom: 40px;
+}
+
+.polaroid-frame {
+  background: #ffffff;
+  padding: 14px 14px 22px 14px;
+  border-radius: 20px;
+  box-shadow: 0 14px 35px rgba(0, 0, 0, 0.12), 0 2px 8px rgba(255, 133, 161, 0.15);
+  border: 1px solid #ffe3e8;
+  max-width: 320px;
+  width: 100%;
+  position: relative;
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.polaroid-frame:nth-child(1) {
+  transform: rotate(-3deg);
+}
+
+.polaroid-frame:nth-child(2) {
+  transform: rotate(3deg);
+}
+
+.polaroid-frame:hover {
+  transform: scale(1.05) rotate(0deg);
+  box-shadow: 0 22px 45px rgba(224, 87, 128, 0.28);
+  z-index: 10;
+}
+
+.pin-decoration {
+  position: absolute;
+  top: -12px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 1.5rem;
+  z-index: 5;
+  filter: drop-shadow(0 2px 4px rgba(0,0,0,0.2));
+}
+
+.photo-wrapper {
+  width: 100%;
+  aspect-ratio: 9 / 14; /* Keeps exact portrait aspect ratio without stretching */
+  max-height: 420px;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #f8f9fa;
+  box-shadow: inset 0 0 10px rgba(0,0,0,0.05);
+}
+
+.gallery-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* Perfect aspect ratio scaling - crisp & pretty */
+  object-position: center;
+  transition: transform 0.5s ease;
+  display: block;
+}
+
+.polaroid-frame:hover .gallery-photo {
+  transform: scale(1.04);
+}
+
+.photo-caption {
+  font-family: var(--font-accent);
+  font-size: 1.5rem;
+  color: var(--blush-dark);
+  font-weight: 700;
+  margin-top: 14px;
+}
+
+/* Greeting Letter Box */
+.greeting-letter-box {
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 24px;
+  padding: 35px 30px;
+  box-shadow: var(--shadow-soft);
+  text-align: left;
+  border: 1px solid var(--glass-border);
+  position: relative;
+}
+
+.letter-quote-icon {
+  font-size: 2.2rem;
+  margin-bottom: 12px;
+  text-align: center;
+}
+
+.greeting-letter-paragraph {
+  font-size: 1rem;
+  color: var(--text-dark);
+  line-height: 1.7;
+  margin-bottom: 15px;
+}
+
+.highlight-text {
+  font-family: var(--font-accent);
+  font-size: 1.6rem;
+  color: var(--blush-dark);
+  font-weight: 700;
+  text-align: center;
+  margin: 25px 0;
+}
+
+.greeting-card-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15px;
+  border-top: 1px dashed #ffd1dc;
+  padding-top: 20px;
+  margin-top: 20px;
+}
+
+.card-footer-wish {
+  font-family: var(--font-heading);
+  color: var(--blush-dark);
+  font-size: 1.2rem;
+}
+
+.card-footer-from {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  text-align: right;
+}
+
+.card-footer-from strong {
+  color: var(--blush-dark);
+  font-family: var(--font-heading);
+  font-size: 1.2rem;
+}
+
+/* ==========================================
+   SECTION 4: THE BIG HEARTFELT MESSAGE
+   ========================================== */
+.section-heartfelt {
+  min-height: 60vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 80px 20px;
+  text-align: center;
+  clear: both;
+}
+
+.heartfelt-container {
+  max-width: 850px;
+  position: relative;
+  padding: 40px 20px;
+}
+
+.quote-decoration {
+  font-family: var(--font-heading);
+  font-size: 6rem;
+  color: rgba(255, 133, 161, 0.25);
+  line-height: 0;
+  user-select: none;
+}
+
+.top-quote {
+  text-align: left;
+  margin-bottom: -20px;
+}
+
+.bottom-quote {
+  text-align: right;
+  margin-top: -20px;
+}
+
+.climax-message {
+  font-family: var(--font-accent);
+  font-size: 2.8rem;
+  font-weight: 700;
+  line-height: 1.4;
+  background: linear-gradient(135deg, var(--blush-dark) 0%, #b55376 50%, #8338ec 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin: 25px 0;
+  padding: 0 10px;
+  filter: drop-shadow(0 4px 15px rgba(255, 133, 161, 0.15));
+  transition: opacity 1s ease, transform 1s ease;
+}
+
+.signature-line {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  font-size: 1.1rem;
+  color: var(--text-muted);
+  margin-top: 30px;
+}
+
+.signature-name {
+  font-family: var(--font-heading);
+  font-size: 1.8rem;
+  color: var(--blush-dark);
+  font-weight: 400;
+}
+
+/* ==========================================
+   FOOTER
+   ========================================== */
+.site-footer {
+  text-align: center;
+  padding: 40px 20px;
+  font-size: 0.95rem;
+  color: var(--text-muted);
+  border-top: 1px solid rgba(224, 87, 128, 0.1);
+  margin-top: 60px;
+}
+
+.sub-footer {
+  font-size: 0.8rem;
+  opacity: 0.7;
+  margin-top: 4px;
+}
+
+/* ==========================================
+   RESPONSIVE MEDIA QUERIES
+   ========================================== */
+@media (max-width: 768px) {
+  .hero-title {
+    font-size: 2.2rem;
+  }
+  
+  .climax-message {
+    font-size: 2rem;
+  }
+
+  .memory-card {
+    min-height: 460px;
+  }
+
+  .envelope-wrapper {
+    max-width: 300px;
+  }
+
+  .envelope {
+    width: 290px;
+    height: 200px;
+  }
+
+  .letter-card {
+    width: 260px;
+    height: 180px;
+    top: 10px;
+    left: 15px;
+  }
+
+  .envelope.open .letter-card {
+    transform: translateY(-110px);
+    height: 240px;
+  }
+
+  .top-flap {
+    border-width: 110px 145px 0 145px;
+  }
+
+  .bottom-flap {
+    border-width: 0 145px 110px 145px;
+  }
+
+  .left-flap {
+    border-width: 100px 0 100px 145px;
+  }
+
+  .right-flap {
+    border-width: 100px 145px 100px 0;
+  }
+
+  .nav-brand {
+    font-size: 1.1rem;
+  }
+
+  .nav-links {
+    gap: 10px;
+  }
+
+  .nav-links a {
+    font-size: 0.8rem;
+  }
+
+  .greeting-card-wrapper {
+    padding: 35px 20px;
+  }
+
+  .greeting-card-title {
+    font-size: 1.8rem;
+  }
+
+  .photo-gallery {
+    gap: 25px;
+  }
+
+  .polaroid-frame {
+    max-width: 280px;
+  }
+
+  .photo-wrapper {
+    aspect-ratio: 3 / 4;
+  }
+
+  .meter-card-wrapper {
+    padding: 35px 20px;
+  }
+
+  .meter-input-box {
+    flex-direction: column;
+  }
+
+  .meter-input-box input {
+    width: 100%;
+  }
+
+  .btn {
+    width: 100%;
+  }
+}
